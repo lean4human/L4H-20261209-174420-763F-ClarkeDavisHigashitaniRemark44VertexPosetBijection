@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174420-763F-ClarkeDavisHigashitaniRemark44VertexPosetBijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\ge 0$, put $\\tau(n)=C_n\\times C_2$, with the product order, where $C_j$ is the $j$-element chain. Define the preorder polytope by\n\n$$\nQ_{\\tau(n)}=\\left\\{x\\in\\mathbb R^{C_n\\times C_2}:\nx_a\\ge 0\\ \\text{for all }a,\\quad\n\\sum_{a\\in I}x_a\\le |I|\\ \\text{for every order ideal }I\\right\\}.\n$$\n\nLet $V(Q_{\\tau(n)})$ be its real extreme points and let $\\Pi_n$ be the set of order-isomorphism classes of finite posets whose rank conditions are given below. Construct the maps and prove both inverse laws.\n\n$$\nF_n\\colon V(Q_{\\tau(n)})\\longrightarrow\\Pi_n,\\qquad\nG_n\\colon \\Pi_n\\longrightarrow V(Q_{\\tau(n)}),\\qquad\nG_n\\circ F_n=\\mathrm{id}_{V(Q_{\\tau(n)})},\\quad\nF_n\\circ G_n=\\mathrm{id}_{\\Pi_n}.\n$$\n\nUse the canonical chain $\\varnothing=I_0\\subsetneq\\cdots\\subsetneq I_k$ of Proposition 4.2 on the vertex side. If $e_j$ is the maximum of $I_j\\setminus I_{j-1}$, the coordinates are\n\n$$\nx_{e_j}=|I_j|-|I_{j-1}|,\n\\qquad\nx_a=0\\quad\\text{if }a\\notin\\{e_1,\\ldots,e_k\\}.\n$$\n\nRead the endpoints by column as $B,U,L,X,D$ for no endpoint, an upper endpoint, a lower endpoint, both separate endpoints, and a single diagonal move, respectively. In each segment between diagonal moves, list the upper endpoints in order and then the lower endpoints in order. Recode the word to a path of consecutive-rank cover matrices, using the fixed decoding table in the Lean target. The inverse reads a representative's cover matrices up to relabeling, reverses the word recoding, and recovers the ideal-size increments. The frozen Lean target specifies the graph of this correspondence.",
+          "title": "Clarke–Davis–Higashitani Remark 4.4 on a direct bijection for two-row preorder polytopes",
+          "value": "Theorem 4.3 gives $\\sum_{n\\ge 0} |V(Q_{\\tau(n)})|t^n=(1-2t)/(1-6t+6t^2)$, which also counts the classes in Remark 4.4. A direct correspondence recovers the order class from a real vertex and the coordinate vector from the class."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge 0$，设 $\\tau(n)=C_n\\times C_2$，取乘积序，其中 $C_j$ 是含 $j$ 个元素的链。设 $\\mathcal J(\\tau(n))$ 为全部序理想，预序多面体定义为\n\n$$\nQ_{\\tau(n)}=\\left\\{x\\in\\mathbb R^{C_n\\times C_2}:\n(\\forall a)\\ x_a\\ge 0,\\quad\n(\\forall I\\in\\mathcal J(\\tau(n)))\\ \\sum_{a\\in I}x_a\\le |I|\\right\\}.\n$$\n\n记 $V(Q_{\\tau(n)})$ 为该多面体的实极点集，$\\Pi_n$ 为满足下述秩条件的有限偏序集按序同构所得的类。构造以下映射并证明两条逆律。\n\n$$\nF_n\\colon V(Q_{\\tau(n)})\\longrightarrow\\Pi_n,\\qquad\nG_n\\colon \\Pi_n\\longrightarrow V(Q_{\\tau(n)}),\\qquad\nG_n\\circ F_n=\\mathrm{id}_{V(Q_{\\tau(n)})},\\quad\nF_n\\circ G_n=\\mathrm{id}_{\\Pi_n}.\n$$\n\n在极点一端取命题 4.2 的典范链 $\\varnothing=I_0\\subsetneq\\cdots\\subsetneq I_k$。若 $e_j$ 为 $I_j\\setminus I_{j-1}$ 的最大元，则坐标为\n\n$$\nx_{e_j}=|I_j|-|I_{j-1}|,\n\\qquad\nx_a=0\\quad\\text{if }a\\notin\\{e_1,\\ldots,e_k\\}.\n$$\n\n按列把无端点、仅上行端点、仅下行端点、两个分属不同行的端点及单个对角步分别记为 $B,U,L,X,D$。每个由对角步分隔的片段先按列排列上行端点，再按列排列下行端点。按冻结 Lean 目标中的固定译码表，将标记字词转换为相邻秩间的覆盖矩阵路径。逆向从代表元读取覆盖矩阵并消除秩内标号的影响，反解字词后由序理想大小的增量恢复坐标。冻结的 Lean 目标规定该对应的图。",
+          "title": "Clarke–Davis–Higashitani 注 4.4 的两行预序多面体直接双射",
+          "value": "定理 4.3 给出生成函数 $\\sum_{n\\ge 0} |V(Q_{\\tau(n)})|t^n=(1-2t)/(1-6t+6t^2)$，它也计数注 4.4 的序同构类。直接双射可从实极点恢复序同构类，并从该类恢复坐标向量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oliver Clarke",
+          "Robert Davis",
+          "Akihiro Higashitani"
+        ],
+        "locator": "arXiv:2612.13283v1, Section 4, Remark 4.4, printed and PDF p. 13. The introduction restates the same open question on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Clarke, Davis and Higashitani characterize the vertices using canonical chains in Proposition 4.2 and prove the enumeration in Theorem 4.3. Their Remark 4.4 cites OEIS A086405 for the poset enumeration and asks for the direct bijection. TrureTuring records a word and cover-diagram construction at commit 7d0e50a2d797b4dcaffdfbccd9e070a7b7c50718.",
+        "revision": "ad1109b0bfb563493490e6d1aea4b6e682febcec",
+        "sha256": "aea07f4a893124e39f543b8a700052b4a0d57513d9a131f2da16671bf9a86b0a"
+      },
+      "state": "preparing",
+      "target_digest": "92e13312f36894881bd9f51afad07aa9cd4c7a7c1cc24fa9c121eedfaf0d543c"
+    }
+  }
 }
