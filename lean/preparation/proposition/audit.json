@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For width zero the product grid and its coordinates are empty. The bound for the empty ideal is zero on both sides.",
+      "clause": "real-extreme-points",
+      "conclusion": "The subtype consists precisely of real extreme points of the polytope cut out by nonnegativity and all of the stated ideal-sum bounds.",
+      "definitions": "The product of the two finite chain orders is coordinatewise. A finite lower ideal is represented exactly by a downward-closed finset, and vertices are real extreme points.",
+      "dependencies": "The source is Definition 1.1 with equation 1.1 and the product order in Section 4. The Lean declarations use Mathlib finite sets and real extreme points.",
+      "hypotheses": "The ambient vectors are real functions of grid cells. An ideal bound compares the coordinate sum with the real cast of the number of elements in the ideal.",
+      "nonvacuity": "The origin satisfies every inequality and is extreme, since a strict convex combination of nonnegative vectors can vanish only when both vectors vanish.",
+      "quantifiers": "The width is universally quantified over the natural numbers. Nonnegativity ranges over each coordinate, and the upper bound ranges over every lower ideal.",
+      "scope_and_credit": "The paper supplies the polytope and grid order. The direct-bijection question is credited to Clarke, Davis, and Higashitani.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-zero chain fixes the rank of the least element at zero. Every other point has a positive rank since a finite interval from the least element admits a chain of covers.",
+      "clause": "graded-poset-classes",
+      "conclusion": "These records yield exactly the underlying order classes in the remark. The ranks are intrinsic because saturated chain lengths and the least element are preserved by order isomorphisms.",
+      "definitions": "A saturated chain steps along covers, and its length counts those steps. The quotient identifies carriers by isomorphism of their underlying partial orders.",
+      "dependencies": "Remark 4.4 gives the rank convention. Finite saturated chains and the Boolean fiber equivalence express the existence and exact size conditions.",
+      "hypotheses": "Each carrier is finite with a least element. Rank fibers have two elements at each positive rank, with no purity requirement on maximal chains in the whole poset.",
+      "nonvacuity": "A least element with two elements at each later rank and all edges between consecutive ranks supplies a class at every width.",
+      "quantifiers": "Every saturated chain from the least element is tested, every element has bounded rank, and each rank from one through one more than the width has a fiber of size two.",
+      "scope_and_credit": "The three rank conditions are the original authors’ poset class. Rank labels are coordinates for the construction and the quotient uses the order itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no endpoints the move list is empty, and the recursion returns the zero vector. Diagonal steps can increase both row lengths simultaneously.",
+      "clause": "canonical-ideal-increments",
+      "conclusion": "Each step places the increase in the total row length at its endpoint. The sum of these single-coordinate vectors gives the paper’s coordinate vector.",
+      "definitions": "The endpoint is the greatest point of the difference. The two row lengths determine ideal size by their sum, and the decoder starts at the empty ideal.",
+      "dependencies": "Proposition 3.11 gives the increment rule, while Definition 4.1 and Proposition 4.2 determine the order and uniqueness of the canonical chain.",
+      "hypotheses": "Strict inclusions give positive increments. In each diagonal-delimited segment the endpoints are read as upper moves followed by lower moves, each in increasing column order.",
+      "nonvacuity": "The empty canonical chain yields the origin at every width. Each extreme point has a unique canonical chain by Proposition 4.2.",
+      "quantifiers": "The coordinate rule applies to each successive difference of the unique canonical chain and assigns zero to each coordinate outside the endpoint list.",
+      "scope_and_credit": "The canonical-chain characterization is due to the paper’s authors. The later column encoding implements it for the direct correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word gives no matrices. A diagonal yields a single digit, and a lower block with its resolving mark may reach the last column.",
+      "clause": "column-word-and-cover-table",
+      "conclusion": "The digits recode an accepted word as matrices of adjacent covers using the specified representatives and the symmetry state after each digit.",
+      "definitions": "The five marks record absent, upper, lower, both separate, and diagonal endpoints. Each cover matrix describes two nonempty predecessor sets for the next rank.",
+      "dependencies": "The canonical chain comes from the source paper. The pinned ColumnWords, Recoding, and CoverTable definitions specify the encoding and its matrix representatives.",
+      "hypotheses": "A diagonal requires the absence of a pending lower block. The recoder starts with no pending block, and the cover path starts at a symmetric first rank.",
+      "nonvacuity": "The all-blank word is accepted for each width. It decodes to repeated legal cover matrices and pairs the zero vector with a legitimate class.",
+      "quantifiers": "The word uses one letter for each column. Each opening lower mark must have a resolving upper or both mark by the end of its diagonal-delimited segment.",
+      "scope_and_credit": "The column alphabet, recoding, and cover representatives specify the later Trureturing construction answering the question in the remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For width zero, the only edges are from the minimum to the two first-rank elements. At larger widths posets may have maximal elements in lower ranks.",
+      "clause": "cover-realization-and-reverse-reading",
+      "conclusion": "The same word reconstructs the real coordinates and realizes a representative of the class. Recovering the unique preimage gives the inverse correspondence.",
+      "definitions": "The minimum has its own label. A positive rank is indexed by the ordinal of the rank above the minimum and carries a Boolean label for its two elements.",
+      "dependencies": "The graph uses the frozen decoder, cover realization and underlying order quotient. The pinned graph bridge relates these to the cover-diagram construction.",
+      "hypotheses": "A realization requires a bijective rank-compatible labeling and agreement between matrix edges and covers for every pair of labels.",
+      "nonvacuity": "Each matrix column on an accepted path supplies a predecessor, and the first rank has the two forced covers from the minimum.",
+      "quantifiers": "The prescribed graph ranges over each real extreme point and each class at its width. Its witness consists of a word and an order representative with a complete labeling.",
+      "scope_and_credit": "This clause records the choice of direct correspondence from Trureturing. Its vertex and poset domains follow the paper’s original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inverse laws apply at width zero as well. The map and its inverse then send the single point of each side to the single point of the other.",
+      "clause": "both-directions-and-graph",
+      "conclusion": "The backward map after the forward one is the vertex identity, and the opposite composition is the class identity. Forward equality is equivalent to the stated graph.",
+      "definitions": "The forward map goes from the vertex subtype to the order quotient, and the backward map goes from the quotient to the same vertex subtype.",
+      "dependencies": "The pinned vertexPosetEquiv and vertexPoset_inverse give the maps and inverse laws over all widths. The solution relates the graphs by transporting the poset quotient.",
+      "hypotheses": "The two inverse laws and the graph condition are required together at each width, with the domain and codomain as specified in the frozen source.",
+      "nonvacuity": "Both sides are inhabited at each width. The accepted all-blank word and its cover matrices give a graph witness corresponding to the origin.",
+      "quantifiers": "For each natural width one forward and one backward map are supplied. The graph equivalence then ranges over every input extreme point and every poset class.",
+      "scope_and_credit": "The external authors ask for the direct bijection. The fixed graph specifies the later solution, and equal enumeration is used as motivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word reconstructs the empty vector and gives the empty matrix list. The bottom-to-first-rank covers are supplied independently of that list.",
+      "clause": "zero-width",
+      "conclusion": "The empty vector and the class of the three-element poset are the unique inputs and outputs. The inverse laws identify the unique maps between them.",
+      "definitions": "The grid is an empty product because its first chain has no elements. The first rank contains precisely the two covers of the poset minimum.",
+      "dependencies": "The empty product grid follows from Section 4, and the rank-one pair specializes the three conditions in Remark 4.4.",
+      "hypotheses": "The same real-extreme-point and rank definitions specialize without adding a positivity condition on the width.",
+      "nonvacuity": "The empty-coordinate polytope is a singleton, and a least element with two incomparable covers gives an explicit representative of the unique poset class.",
+      "quantifiers": "Width zero is part of the universally quantified natural width, with exactly one positive rank and exactly two elements at that rank.",
+      "scope_and_credit": "The vertex enumeration in Theorem 4.3 starts at width zero. The frozen correspondence retains that boundary case of the original width convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "17e898552628aeb2941f88756adf80140b7ba5253e33664060304cf0a13b7698",
+  "repository": "lean4human/L4H-20261209-174420-763F-ClarkeDavisHigashitaniRemark44VertexPosetBijection",
+  "reviewer_operation": "site-review-DazxMfiAc8EMqUTqCdMK8RIOP0M--R4DxG1rY4STLpI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction and Remark 4.4 ask for a direct bijection at the widths enumerated by Theorem 4.3. The clauses cover the full two-row real vertex domain and all three poset rank conditions, order isomorphism, the canonical-chain coordinate rule, the forward graph of the later word and cover construction, both inverse laws, and width zero. The prior enumerations establish the motivation and do not discharge the requested construction.",
+  "source_digest": "4cc1bc34cad98a0134003e4f4f2b60f861495ad5765e1027c11f5a1e87ee2dad",
+  "target_id": "proposition"
+}
