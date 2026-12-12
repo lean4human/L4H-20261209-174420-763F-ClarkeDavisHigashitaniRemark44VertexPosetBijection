@@ -24,6 +24,30 @@
           "value": "定理 4.3 给出极点计数的生成函数。分子为一减去变量的两倍，分母为一减去变量的六倍再加上变量平方的六倍。注 4.4 指出序同构类有相同的计数。直接双射从实极点恢复序同构类，并从该类恢复坐标向量。"
         }
       },
+      "review": {
+        "boundary_cases": "Width zero gives the empty coordinate vector and a least element covered by the two elements of rank one. At larger widths a maximal element may occur below the largest rank.",
+        "correspondence": {
+          "conclusion": "For each width the maps between the real extreme points and the order-isomorphism classes are inverses in both directions and have the specified column-word and cover-matrix correspondence.",
+          "correspondence": "One accepted word gives both the real vector via the ideal-size increments and the cover diagram up to order isomorphism. The reverse map is determined by this graph and the inverse laws.",
+          "definitions": "Definition 1.1 gives the nonnegative real polytope with one bound for each order ideal. Section 4 uses the coordinatewise order on the two chains. Remark 4.4 specifies the ranks and the order-isomorphism classes.",
+          "hypotheses": "The number of columns ranges over the natural numbers. Each finite poset has a least element, with exactly two elements in each rank from one through one more than the width, and ranks are the common saturated-chain lengths from the least element.",
+          "reviewer": "site-review-DazxMfiAc8EMqUTqCdMK8RIOP0M--R4DxG1rY4STLpI",
+          "scope": "This is the complete external direct-bijection question as posed in the first arXiv version. The column alphabet and cover recoding specify the later construction used to answer it.",
+          "source_statement": "The end of the introduction on page two and the last sentence of Remark 4.4 on page thirteen of the first arXiv version pose the same question about a direct bijection."
+        },
+        "dependencies": "Definition 1.1, Proposition 3.11, and Definition 4.1 with Proposition 4.2 supply the source definitions and canonical-chain rule. The fixed Lean target imports Mathlib. The solution uses the pinned Trureturing equivalence and identifies its graph.",
+        "domains": "All natural grid widths, all real extreme points on each grid, and all isomorphism classes of finite posets with the stated rank conditions are covered.",
+        "evidence": {
+          "audit_sha256": "2992c3fae4eac1bc168d7a894d3e9ff15db39bdf8d8e042d450071e46fe144bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17e898552628aeb2941f88756adf80140b7ba5253e33664060304cf0a13b7698"
+        },
+        "nonvacuity": "At each width the origin is extreme by nonnegativity. A least element followed by successive antichains of size two with all possible covers between consecutive ranks gives a poset in the prescribed class.",
+        "preparer": "site-publication-7defaefc903c86a1b1730d7c3c3202d497e2addc",
+        "reviewer": "site-review-DazxMfiAc8EMqUTqCdMK8RIOP0M--R4DxG1rY4STLpI",
+        "source_sha256": "4cc1bc34cad98a0134003e4f4f2b60f861495ad5765e1027c11f5a1e87ee2dad",
+        "target_digest": "92e13312f36894881bd9f51afad07aa9cd4c7a7c1cc24fa9c121eedfaf0d543c"
+      },
       "source": {
         "authors": [
           "Oliver Clarke",
@@ -36,7 +60,7 @@
         "revision": "7defaefc903c86a1b1730d7c3c3202d497e2addc",
         "sha256": "4cc1bc34cad98a0134003e4f4f2b60f861495ad5765e1027c11f5a1e87ee2dad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92e13312f36894881bd9f51afad07aa9cd4c7a7c1cc24fa9c121eedfaf0d543c"
     }
   }
