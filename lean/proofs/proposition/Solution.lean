@@ -148,6 +148,7 @@ private theorem same_vertexOfWord {n : ℕ} (w : Words n) :
       (List.ofFn fun i : Fin n => (i, (markWord w).get (i.cast (markWord_length w).symm))) =
         (tagged (wordAt w)).map (Prod.map id markOfSymbol) := by
     simp [tagged, wordAt, markWord, List.map_ofFn, Function.comp_def, Prod.map]
+    rfl
   change Remark44.vertexOfWord (markWord w) (markWord_length w) =
     rowVector 0 0 (decodeTagged [] (tagged (wordAt w)))
   rw [Remark44.vertexOfWord, htag, same_decodeTagged, same_rowVector]
@@ -155,8 +156,8 @@ private theorem same_vertexOfWord {n : ℕ} (w : Words n) :
 private theorem word_poset {n : ℕ} (w : Words n) :
     vertexToPoset (decodeVertex w) = wordsRemarkPosetsEquiv n (letterWord w) := by
   unfold vertexToPoset
-  rw [show vertexWordEquiv n (decodeVertex w) = w from encode_decodeVertex w] <;>
-    exact congrArg (wordsRemarkPosetsEquiv n) (Subtype.ext rfl)
+  rw [show vertexWordEquiv n (decodeVertex w) = w from encode_decodeVertex w]
+  exact congrArg (wordsRemarkPosetsEquiv n) (Subtype.ext rfl)
 
 private def pathDigits {s : State} {n : ℕ} : PosetPath s n → List ℕ
   | .nil => []
@@ -230,7 +231,8 @@ private theorem codes_atRank {n : ℕ} (d : CoverDiagram n) (i : Fin n) :
 private theorem cover_membership (c : Cover) (a b : Bool) :
     Remark44.HasPredecessor (coverCode c) a b ↔ a ∈ (c.column b).vertices := by
   obtain ⟨l, r⟩ := c
-  cases l <;> cases r <;> cases a <;> cases b <;> decide
+  cases l <;> cases r <;> cases a <;> cases b <;>
+    simp [Remark44.HasPredecessor, coverCode, columnCode, Cover.column, Column.vertices]
 
 private theorem edge_codes {n : ℕ} (d : CoverDiagram n) (v w : Vertex n) :
     Remark44.HasEdge (coverCodes d) v w ↔ Vertex.Edge d v w := by
@@ -263,7 +265,7 @@ private theorem realizes_codes {n : ℕ} (d : CoverDiagram n) (p : Remark44.Pose
     Quotient.mk (RemarkPoset.orderIsoSetoid n) (RemarkPoset.fromDiagram d) =
         classesEquiv n (Quotient.mk (Remark44.orderIsoSetoid n) p) ↔
       Remark44.Realizes (coverCodes d) p := by
-  letI : Finite p.Carrier := p.finite
+  let _ : Finite p.Carrier := p.finite
   change Quotient.mk (RemarkPoset.orderIsoSetoid n) (RemarkPoset.fromDiagram d) =
     Quotient.mk (RemarkPoset.orderIsoSetoid n) (upPoset p) ↔ _
   constructor
